@@ -24,12 +24,14 @@ async function fetchWeatherData(url) {
 
         return data
     } catch (error) {
-        console.error(error.message)
-        process.exit(1)
+        throw error
     }
 }
 
 function buildSearchUrl(city, langRes='en') {
+    if (!process.env.WEATHER_API_KEY) {
+        throw new Error('WEATHER_API_KEY is not set. Check your .env file.')
+    }
     const url = new URL(baseUrl)
 
     url.search = new URLSearchParams({

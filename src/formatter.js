@@ -1,5 +1,8 @@
 const { colors } = require('./helpers')
 function formatter(obj) {
+    if (!obj?.current || !obj?.location) {
+        throw new Error('Unexpected response format from API')
+    }
     const isDay = obj.current.is_day === 1 ? '☀️' : '🌜'
     let tempC = null
     let tempF = null

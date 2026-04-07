@@ -1,5 +1,5 @@
 #! /usr/bin/env node
-require('dotenv').config({quiet: true})
+require('dotenv').config()
 const { buildSearchUrl, fetchWeatherData} = require('../src/api')
 const formatter = require('../src/formatter')
 
@@ -13,9 +13,14 @@ async function runProgram(city, lang) {
     }
     const searchUrl = buildSearchUrl(city, lang)
 
+    try {
     const data = await fetchWeatherData(searchUrl)
 
     console.log(formatter(data))
+    } catch (error) {
+        console.error(error.message)
+        process.exit(1)
+    }
 }
 
 (async () => {
